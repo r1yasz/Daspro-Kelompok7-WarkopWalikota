@@ -133,3 +133,35 @@ def aqil_cek_voucher(aqil_kode, aqil_nama):
 
     else:
         return False
+
+    while True:
+
+    print("\n================================")
+    print("       WARKOP WALIKOTA")
+    print("================================")
+    print("1. Transaksi pelanggan")
+    print("2. TUTUP KASIR")
+
+    pilihan = input("Pilih menu: ")
+
+    if pilihan == "1":
+
+        nama_pelanggan = input(
+            "Nama pelanggan: "
+        ).strip()
+
+        if nama_pelanggan == "":
+            print("Nama tidak boleh kosong!")
+            continue
+
+        # Memanggil fungsi Ryas
+
+        (
+            keranjang,
+            subtotal,
+            makanan,
+            minuman
+        ) = ryas_proses_pesanan(nama_pelanggan)
+
+        if subtotal == 0:
+            continue
