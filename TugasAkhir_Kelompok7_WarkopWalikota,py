@@ -106,3 +106,13 @@ def ryas_proses_pesanan(ryas_nama):
     if ryas_konfirmasi != "Y":
         print("Pesanan dibatalkan!")
         return [0, 0, 0, 0], 0, 0, 0
+
+     for ryas_i in range(len(stok_menu)):
+        stok_menu[ryas_i] -= ryas_keranjang[ryas_i]
+
+    return (
+        ryas_keranjang,
+        ryas_subtotal,
+        ryas_makanan,
+        ryas_minuman
+    )
