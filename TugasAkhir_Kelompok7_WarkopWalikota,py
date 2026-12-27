@@ -183,7 +183,19 @@ def aqil_cek_voucher(aqil_kode, aqil_nama):
                 if voucher_valid:
                     print("Voucher valid! Potongan Rp5.000")
                 else:
-                    print("Voucher tidak valid!")
+                    print("Voucher tidak valid!")    
+                    
+            # Memanggil fungsi Didiansyah
 
+            (
+                diskon,
+                biaya,
+                total
+            ) = didiansyah_hitung_diskon_biaya(
+                subtotal,
+                makanan,
+                minuman,
+                voucher_valid
+            )
 
         
