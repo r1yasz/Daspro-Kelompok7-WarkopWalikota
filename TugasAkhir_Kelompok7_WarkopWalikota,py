@@ -136,32 +136,54 @@ def aqil_cek_voucher(aqil_kode, aqil_nama):
 
     while True:
 
-    print("\n================================")
-    print("       WARKOP WALIKOTA")
-    print("================================")
-    print("1. Transaksi pelanggan")
-    print("2. TUTUP KASIR")
+        print("\n================================")
+        print("       WARKOP WALIKOTA")
+        print("================================")
+        print("1. Transaksi pelanggan")
+        print("2. TUTUP KASIR")
 
-    pilihan = input("Pilih menu: ")
+        pilihan = input("Pilih menu: ")
 
-    if pilihan == "1":
+        if pilihan == "1":
 
-        nama_pelanggan = input(
-            "Nama pelanggan: "
-        ).strip()
+            nama_pelanggan = input(
+                "Nama pelanggan: "
+            ).strip()
 
-        if nama_pelanggan == "":
-            print("Nama tidak boleh kosong!")
-            continue
+            if nama_pelanggan == "":
+                print("Nama tidak boleh kosong!")
+                continue
 
-        # Memanggil fungsi Ryas
+            # Memanggil fungsi Ryas
 
-        (
-            keranjang,
-            subtotal,
-            makanan,
-            minuman
-        ) = ryas_proses_pesanan(nama_pelanggan)
+            (
+                keranjang,
+                subtotal,
+                makanan,
+                minuman
+            ) = ryas_proses_pesanan(nama_pelanggan)
+    
+            if subtotal == 0:
+                continue
 
-        if subtotal == 0:
-            continue
+            kode_voucher = input(
+                "Masukkan kode voucher "
+                "(kosong jika tidak ada): "
+            )
+
+            voucher_valid = False
+
+            if kode_voucher != "":
+
+                voucher_valid = aqil_cek_voucher(
+                    kode_voucher,
+                    nama_pelanggan
+                )
+    
+                if voucher_valid:
+                    print("Voucher valid! Potongan Rp5.000")
+                else:
+                    print("Voucher tidak valid!")
+
+
+        
