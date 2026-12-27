@@ -202,6 +202,47 @@ def aidil_laporan_harian(
         print("TOTAL BAYAR   : Rp", aidil_total)
         print("======================================")
 
+         with open(
+            "laporan_warkop_walikota.txt", "a"
+        ) as aidil_file:
+
+            aidil_file.write("\n===== TRANSAKSI =====\n")
+
+            aidil_file.write(
+                "Pelanggan: " + aidil_nama + "\n"
+            )
+
+            for aidil_i in range(len(nama_menu)):
+
+                if aidil_keranjang[aidil_i] > 0:
+
+                    aidil_file.write(
+                        nama_menu[aidil_i]
+                        + " x "
+                        + str(aidil_keranjang[aidil_i])
+                        + "\n"
+                    )
+
+            aidil_file.write(
+                "Subtotal: Rp "
+                + str(aidil_subtotal) + "\n"
+            )
+
+            aidil_file.write(
+                "Diskon: Rp "
+                + str(aidil_diskon) + "\n"
+            )
+
+            aidil_file.write(
+                "Biaya layanan: Rp "
+                + str(aidil_biaya) + "\n"
+            )
+
+            aidil_file.write(
+                "TOTAL_BAYAR|"
+                + str(aidil_total) + "\n"
+            )
+
     while True:
 
         print("\n================================")
