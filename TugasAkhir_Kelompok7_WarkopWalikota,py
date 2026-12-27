@@ -170,6 +170,38 @@ def aidil_laporan_harian(
         )
         print("Kasir telah ditutup.")
 
+        else:
+
+        print("\n========== STRUK PEMBAYARAN ==========")
+        print("Pelanggan:", aidil_nama)
+
+        for aidil_i in range(len(nama_menu)):
+
+            if aidil_keranjang[aidil_i] > 0:
+
+                aidil_jumlah = aidil_keranjang[aidil_i]
+
+                aidil_harga = harga_menu[aidil_i]
+
+                aidil_total_item = (
+                    aidil_jumlah * aidil_harga
+                )
+
+                print(nama_menu[aidil_i])
+
+                print(
+                    aidil_jumlah,
+                    "x Rp", aidil_harga,
+                    "= Rp", aidil_total_item
+                )
+
+        print("--------------------------------------")
+        print("Subtotal      : Rp", aidil_subtotal)
+        print("Diskon        : Rp", aidil_diskon)
+        print("Biaya layanan : Rp", aidil_biaya)
+        print("TOTAL BAYAR   : Rp", aidil_total)
+        print("======================================")
+
     while True:
 
         print("\n================================")
