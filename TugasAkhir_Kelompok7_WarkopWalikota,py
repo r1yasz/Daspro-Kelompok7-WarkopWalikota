@@ -134,6 +134,15 @@ def aqil_cek_voucher(aqil_kode, aqil_nama):
     else:
         return False
 
+def aidil_laporan_harian(
+    aidil_mode,
+    aidil_nama,
+    aidil_keranjang,
+    aidil_subtotal,
+    aidil_diskon,
+    aidil_biaya,
+    aidil_total
+
     while True:
 
         print("\n================================")
