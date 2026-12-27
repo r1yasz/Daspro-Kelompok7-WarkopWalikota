@@ -1,0 +1,20 @@
+kode_menu = [1, 2, 3, 4]
+
+nama_menu = [
+    "kopi Susu Gula Aren",
+    "Es Teh Tarik",
+    "Pisang Epe Coklat Keju",
+    "Jalangkota (isi 3)"
+]
+
+kategori_minuman = [
+    "Minuman",
+    "Minuman",
+    "Makanan",
+    "Makanan"
+]
+
+harga_menu = [15000, 12000, 18000, 10000]
+stok_menu = [10, 8, 5, 12]
+
+open("Laporan_warkop_walikota.txt, "a").close()
