@@ -123,7 +123,7 @@ def ryas_proses_pesanan(ryas_nama):
         ryas_minuman
     )
 
-
+#saya menambahkan code ini pakai akun aqil dari line 126-166, Didiansyah saputra
 def didiansyah_hitung_diskon_biaya(
     didiansyah_subtotal,
     didiansyah_makanan,
