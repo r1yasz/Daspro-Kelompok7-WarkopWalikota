@@ -116,6 +116,48 @@ def ryas_proses_pesanan(ryas_nama):
         ryas_makanan,
         ryas_minuman
     )
+def didiansyah_hitung_diskon_biaya(
+    didiansyah_subtotal,
+    didiansyah_makanan,
+    didiansyah_minuman,
+    didiansyah_voucher
+):
+
+    didiansyah_diskon = 0
+
+    # Diskon 10% jika jumlah makanan dan minuman sama
+
+    if didiansyah_makanan == didiansyah_minuman:
+        didiansyah_diskon += (
+            didiansyah_subtotal * 10 // 100
+        )
+
+    # Potongan voucher Rp5.000
+
+    if didiansyah_voucher:
+        didiansyah_diskon += 5000
+
+    # Biaya layanan Rp2.000
+
+    didiansyah_biaya = 0
+
+    if didiansyah_diskon == 0:
+        didiansyah_biaya = 2000
+
+    # Menghitung total pembayaran
+
+    didiansyah_total = (
+        didiansyah_subtotal
+        - didiansyah_diskon
+        + didiansyah_biaya
+    )
+
+    return (
+        didiansyah_diskon,
+        didiansyah_biaya,
+        didiansyah_total
+    )
+
 
 def aqil_cek_voucher(aqil_kode, aqil_nama):
 
