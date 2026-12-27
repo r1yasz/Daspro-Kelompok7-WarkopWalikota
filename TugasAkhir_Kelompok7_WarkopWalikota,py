@@ -1,13 +1,13 @@
 kode_menu = [1, 2, 3, 4]
 
 nama_menu = [
-    "kopi Susu Gula Aren",
+    "Kopi Susu Gula Aren",
     "Es Teh Tarik",
-    "Pisang Epe Coklat Keju",
-    "Jalangkota (isi 3)"
+    "Pisang Epe Cokelat Keju",
+    "Jalangkote (isi 3)"
 ]
 
-kategori_minuman = [
+kategori_menu = [
     "Minuman",
     "Minuman",
     "Makanan",
@@ -15,9 +15,12 @@ kategori_minuman = [
 ]
 
 harga_menu = [15000, 12000, 18000, 10000]
+
 stok_menu = [10, 8, 5, 12]
 
-open("Laporan_warkop_walikota.txt, "a").close()
+
+open("laporan_warkop_walikota.txt", "a").close()
+
 
 
 def ryas_proses_pesanan(ryas_nama):
@@ -39,8 +42,8 @@ def ryas_proses_pesanan(ryas_nama):
         print("0. Selesai memilih")
 
         ryas_pilihan = input("Pilih kode menu: ")
-        
-         if ryas_pilihan == "0":
+
+        if ryas_pilihan == "0":
             break
 
         if not ryas_pilihan.isdigit():
@@ -52,7 +55,8 @@ def ryas_proses_pesanan(ryas_nama):
         if ryas_index < 0 or ryas_index >= len(nama_menu):
             print("Kode menu tidak tersedia!")
             continue
-         ryas_jumlah = input("Masukkan jumlah porsi: ")
+
+        ryas_jumlah = input("Masukkan jumlah porsi: ")
 
         if not ryas_jumlah.isdigit():
             print("Jumlah harus berupa angka!")
@@ -107,7 +111,9 @@ def ryas_proses_pesanan(ryas_nama):
         print("Pesanan dibatalkan!")
         return [0, 0, 0, 0], 0, 0, 0
 
-     for ryas_i in range(len(stok_menu)):
+    # Mengurangi stok setelah konfirmasi
+
+    for ryas_i in range(len(stok_menu)):
         stok_menu[ryas_i] -= ryas_keranjang[ryas_i]
 
     return (
@@ -116,6 +122,8 @@ def ryas_proses_pesanan(ryas_nama):
         ryas_makanan,
         ryas_minuman
     )
+
+
 def didiansyah_hitung_diskon_biaya(
     didiansyah_subtotal,
     didiansyah_makanan,
@@ -125,7 +133,6 @@ def didiansyah_hitung_diskon_biaya(
 
     didiansyah_diskon = 0
 
-    # Diskon 10% jika jumlah makanan dan minuman sama
 
     if didiansyah_makanan == didiansyah_minuman:
         didiansyah_diskon += (
@@ -159,6 +166,8 @@ def didiansyah_hitung_diskon_biaya(
     )
 
 
+
+
 def aqil_cek_voucher(aqil_kode, aqil_nama):
 
     aqil_kode = aqil_kode.strip().upper()
@@ -176,6 +185,7 @@ def aqil_cek_voucher(aqil_kode, aqil_nama):
     else:
         return False
 
+
 def aidil_laporan_harian(
     aidil_mode,
     aidil_nama,
@@ -184,6 +194,9 @@ def aidil_laporan_harian(
     aidil_diskon,
     aidil_biaya,
     aidil_total
+):
+
+    # MODE TUTUP KASIR
 
     if aidil_mode == "TUTUP":
 
@@ -212,7 +225,9 @@ def aidil_laporan_harian(
         )
         print("Kasir telah ditutup.")
 
-        else:
+    # MODE CETAK STRUK
+
+    else:
 
         print("\n========== STRUK PEMBAYARAN ==========")
         print("Pelanggan:", aidil_nama)
@@ -244,7 +259,9 @@ def aidil_laporan_harian(
         print("TOTAL BAYAR   : Rp", aidil_total)
         print("======================================")
 
-         with open(
+        # Menyimpan transaksi ke file
+
+        with open(
             "laporan_warkop_walikota.txt", "a"
         ) as aidil_file:
 
@@ -285,68 +302,101 @@ def aidil_laporan_harian(
                 + str(aidil_total) + "\n"
             )
 
-    while True:
 
-        print("\n================================")
-        print("       WARKOP WALIKOTA")
-        print("================================")
-        print("1. Transaksi pelanggan")
-        print("2. TUTUP KASIR")
 
-        pilihan = input("Pilih menu: ")
+while True:
 
-        if pilihan == "1":
+    print("\n================================")
+    print("       WARKOP WALIKOTA")
+    print("================================")
+    print("1. Transaksi pelanggan")
+    print("2. TUTUP KASIR")
 
-            nama_pelanggan = input(
-                "Nama pelanggan: "
-            ).strip()
+    pilihan = input("Pilih menu: ")
 
-            if nama_pelanggan == "":
-                print("Nama tidak boleh kosong!")
-                continue
+    if pilihan == "1":
 
-            # Memanggil fungsi Ryas
+        nama_pelanggan = input(
+            "Nama pelanggan: "
+        ).strip()
 
-            (
-                keranjang,
-                subtotal,
-                makanan,
-                minuman
-            ) = ryas_proses_pesanan(nama_pelanggan)
-    
-            if subtotal == 0:
-                continue
+        if nama_pelanggan == "":
+            print("Nama tidak boleh kosong!")
+            continue
 
-            kode_voucher = input(
-                "Masukkan kode voucher "
-                "(kosong jika tidak ada): "
+        # Memanggil fungsi Ryas
+
+        (
+            keranjang,
+            subtotal,
+            makanan,
+            minuman
+        ) = ryas_proses_pesanan(nama_pelanggan)
+
+        if subtotal == 0:
+            continue
+
+        # Memanggil fungsi Aqil
+
+        kode_voucher = input(
+            "Masukkan kode voucher "
+            "(kosong jika tidak ada): "
+        )
+
+        voucher_valid = False
+
+        if kode_voucher != "":
+
+            voucher_valid = aqil_cek_voucher(
+                kode_voucher,
+                nama_pelanggan
             )
 
-            voucher_valid = False
+            if voucher_valid:
+                print("Voucher valid! Potongan Rp5.000")
+            else:
+                print("Voucher tidak valid!")
 
-            if kode_voucher != "":
+        # Memanggil fungsi Didiansyah
 
-                voucher_valid = aqil_cek_voucher(
-                    kode_voucher,
-                    nama_pelanggan
-                )
-    
-                if voucher_valid:
-                    print("Voucher valid! Potongan Rp5.000")
-                else:
-                    print("Voucher tidak valid!")    
-                    
-            # Memanggil fungsi Didiansyah
+        (
+            diskon,
+            biaya,
+            total
+        ) = didiansyah_hitung_diskon_biaya(
+            subtotal,
+            makanan,
+            minuman,
+            voucher_valid
+        )
 
-            (
-                diskon,
-                biaya,
-                total
-            ) = didiansyah_hitung_diskon_biaya(
-                subtotal,
-                makanan,
-                minuman,
-                voucher_valid
-            )
+        # Memanggil fungsi Aidil
 
-        
+        aidil_laporan_harian(
+            "TRANSAKSI",
+            nama_pelanggan,
+            keranjang,
+            subtotal,
+            diskon,
+            biaya,
+            total
+        )
+
+    elif pilihan == "2":
+
+        # Memanggil fungsi Aidil untuk tutup kasir
+
+        aidil_laporan_harian(
+            "TUTUP",
+            "",
+            [0, 0, 0, 0],
+            0,
+            0,
+            0,
+            0
+        )
+
+        break
+
+    else:
+        print("Pilihan tidak tersedia!")
