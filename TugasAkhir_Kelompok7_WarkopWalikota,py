@@ -39,3 +39,16 @@ def ryas_proses_pesanan(ryas_nama):
         print("0. Selesai memilih")
 
         ryas_pilihan = input("Pilih kode menu: ")
+        
+         if ryas_pilihan == "0":
+            break
+
+        if not ryas_pilihan.isdigit():
+            print("Masukkan kode berupa angka!")
+            continue
+
+        ryas_index = int(ryas_pilihan) - 1
+
+        if ryas_index < 0 or ryas_index >= len(nama_menu):
+            print("Kode menu tidak tersedia!")
+            continue
