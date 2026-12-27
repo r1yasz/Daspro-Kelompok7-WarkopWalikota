@@ -18,3 +18,24 @@ harga_menu = [15000, 12000, 18000, 10000]
 stok_menu = [10, 8, 5, 12]
 
 open("Laporan_warkop_walikota.txt, "a").close()
+
+
+def ryas_proses_pesanan(ryas_nama):
+
+    ryas_keranjang = [0, 0, 0, 0]
+
+    while True:
+
+        print("\n===== DAFTAR MENU =====")
+
+        for ryas_i in range(len(nama_menu)):
+            print(
+                kode_menu[ryas_i],
+                nama_menu[ryas_i],
+                "- Rp", harga_menu[ryas_i],
+                "- Stok:", stok_menu[ryas_i]
+            )
+
+        print("0. Selesai memilih")
+
+        ryas_pilihan = input("Pilih kode menu: ")
