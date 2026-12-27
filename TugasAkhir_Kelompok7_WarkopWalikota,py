@@ -52,3 +52,57 @@ def ryas_proses_pesanan(ryas_nama):
         if ryas_index < 0 or ryas_index >= len(nama_menu):
             print("Kode menu tidak tersedia!")
             continue
+         ryas_jumlah = input("Masukkan jumlah porsi: ")
+
+        if not ryas_jumlah.isdigit():
+            print("Jumlah harus berupa angka!")
+            continue
+
+        ryas_jumlah = int(ryas_jumlah)
+
+        if ryas_jumlah <= 0:
+            print("Jumlah harus lebih dari 0!")
+            continue
+
+        ryas_sisa = (
+            stok_menu[ryas_index]
+            - ryas_keranjang[ryas_index]
+        )
+
+        if ryas_jumlah > ryas_sisa:
+            print("Stok tidak mencukupi!")
+            print("Sisa stok:", ryas_sisa)
+            continue
+
+        ryas_keranjang[ryas_index] += ryas_jumlah
+
+        print("Pesanan berhasil ditambahkan!")
+
+    # Menghitung subtotal dan jumlah porsi
+
+    ryas_subtotal = 0
+    ryas_makanan = 0
+    ryas_minuman = 0
+
+    for ryas_i in range(len(nama_menu)):
+
+        ryas_subtotal += (
+            ryas_keranjang[ryas_i]
+            * harga_menu[ryas_i]
+        )
+
+        if ryas_i < 2:
+            ryas_minuman += ryas_keranjang[ryas_i]
+        else:
+            ryas_makanan += ryas_keranjang[ryas_i]
+
+    if ryas_subtotal == 0:
+        return ryas_keranjang, 0, 0, 0
+
+    ryas_konfirmasi = input(
+        "Konfirmasi pesanan? (Y/N): "
+    ).upper()
+
+    if ryas_konfirmasi != "Y":
+        print("Pesanan dibatalkan!")
+        return [0, 0, 0, 0], 0, 0, 0
