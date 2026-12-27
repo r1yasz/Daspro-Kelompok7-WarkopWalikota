@@ -143,6 +143,33 @@ def aidil_laporan_harian(
     aidil_biaya,
     aidil_total
 
+    if aidil_mode == "TUTUP":
+
+        aidil_pendapatan = 0
+
+        with open(
+            "laporan_warkop_walikota.txt", "r"
+        ) as aidil_file:
+
+            aidil_baris = aidil_file.readlines()
+
+        for aidil_data in aidil_baris:
+
+            aidil_data = aidil_data.strip()
+
+            if aidil_data.startswith("TOTAL_BAYAR|"):
+
+                aidil_angka = aidil_data.split("|")
+
+                aidil_pendapatan += int(aidil_angka[1])
+
+        print("\n========== TUTUP KASIR ==========")
+        print(
+            "Total Pendapatan Harian: Rp",
+            aidil_pendapatan
+        )
+        print("Kasir telah ditutup.")
+
     while True:
 
         print("\n================================")
